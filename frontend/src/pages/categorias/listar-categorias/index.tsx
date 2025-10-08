@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import {
+  Alert,
   Box,
   CircularProgress,
   IconButton,
@@ -19,7 +20,6 @@ import type { CategoriaDTO } from "../../../models/categoria";
 import * as categoriaService from "../../../services/categoria-service";
 import axios from "axios";
 import { Link } from "react-router-dom";
-
 import { Delete, Edit } from "@mui/icons-material";
 
 export default function ListarCategorias() {
@@ -27,6 +27,7 @@ export default function ListarCategorias() {
 
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchCategorias = async () => {
@@ -47,8 +48,37 @@ export default function ListarCategorias() {
     fetchCategorias();
   }, []);
 
+  const handleD elete = async (id: number) => {
+    if (window.confirm(`Tem certeza que deseja excluir a Categoria ID: ${id}`))
+      try {
+        await categoriaService.deleteById(id);
+        setCategorias(categorias.filter((categoria) => categoria.id !== id))
+      } catch (error: unknown){
+        let msg = "Erro ao excluir Categoria!";
+
+        if (axios.isAxiosError(error) && error.response) {
+          msg = error.response.data.error || msg;
+        }
+        setSuccess(null);
+        setError(msg);
+        setTimeout(() => setError(null), 4000)  
+        
+      }
+  }
+
   return (
     <Box sx={{ p: 4 }}>
+      {success && (
+        <Alert severity="success" sx={{mb : 2}}>
+          {success}
+        </Alert>
+      )}
+      {error && (
+        <Alert severity="error" sx={{mb : 2}}>
+          {error}
+        </Alert>
+      )}
+
       <Typography variant="h4" component="h1" gutterBottom>
         Listagem de Categorias
       </Typography>
@@ -85,7 +115,7 @@ export default function ListarCategorias() {
                         </IconButton>
                         <IconButton
                           aria-label="excluir"
-                          onClick={() => console.log("Excluir categoria: ", categoria.id)}
+                          onClick={() => handleDelete(categoria.id)}
                           sx={{ ml: 1 }}
                         >
                           <Delete />
