@@ -1,4 +1,3 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import {
   Alert,
   Box,
@@ -16,11 +15,10 @@ import {
 
 import { useEffect, useState } from "react";
 import type { CategoriaDTO } from "../../../models/categoria";
-
 import * as categoriaService from "../../../services/categoria-service";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import { Delete, Edit } from "@mui/icons-material";
+import {Delete, Edit} from "@mui/icons-material";
 
 export default function ListarCategorias() {
   const [categorias, setCategorias] = useState<CategoriaDTO[]>([]);
@@ -48,7 +46,7 @@ export default function ListarCategorias() {
     fetchCategorias();
   }, []);
 
-  const handleD elete = async (id: number) => {
+  const handleDelete = async (id: number) => {
     if (window.confirm(`Tem certeza que deseja excluir a Categoria ID: ${id}`))
       try {
         await categoriaService.deleteById(id);
