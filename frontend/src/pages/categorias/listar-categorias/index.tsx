@@ -1,6 +1,7 @@
 import {
   Alert,
   Box,
+  Button,
   CircularProgress,
   IconButton,
   Paper,
@@ -18,7 +19,7 @@ import type { CategoriaDTO } from "../../../models/categoria";
 import * as categoriaService from "../../../services/categoria-service";
 import axios from "axios";
 import { Link } from "react-router-dom";
-import {Delete, Edit} from "@mui/icons-material";
+import { Delete, Edit } from "@mui/icons-material";
 
 export default function ListarCategorias() {
   const [categorias, setCategorias] = useState<CategoriaDTO[]>([]);
@@ -50,8 +51,8 @@ export default function ListarCategorias() {
     if (window.confirm(`Tem certeza que deseja excluir a Categoria ID: ${id}`))
       try {
         await categoriaService.deleteById(id);
-        setCategorias(categorias.filter((categoria) => categoria.id !== id))
-      } catch (error: unknown){
+        setCategorias(categorias.filter((categoria) => categoria.id !== id));
+      } catch (error: unknown) {
         let msg = "Erro ao excluir Categoria!";
 
         if (axios.isAxiosError(error) && error.response) {
@@ -59,27 +60,44 @@ export default function ListarCategorias() {
         }
         setSuccess(null);
         setError(msg);
-        setTimeout(() => setError(null), 4000)  
-        
+        setTimeout(() => setError(null), 4000);
       }
-  }
+  };
 
   return (
     <Box sx={{ p: 4 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          mb: 3, // Margem para separar do alerta ou da tabela
+        }}
+      >
+        <Typography variant="h4" component="h1" gutterBottom>
+          Página de Listagem de Categorias
+        </Typography>
+        {/* Botão NOVO */}
+        <Button variant="contained">
+          <Link
+            to="/categorias/novo" // Rota para o formulário de cadastro
+            style={{ textDecoration: "none", color: "inherit" }} // Remove o sublinhado do link
+          >
+            Novo
+          </Link>
+        </Button>
+      </Box>
+
       {success && (
-        <Alert severity="success" sx={{mb : 2}}>
+        <Alert severity="success" sx={{ mb: 2 }}>
           {success}
         </Alert>
       )}
       {error && (
-        <Alert severity="error" sx={{mb : 2}}>
+        <Alert severity="error" sx={{ mb: 2 }}>
           {error}
         </Alert>
       )}
-
-      <Typography variant="h4" component="h1" gutterBottom>
-        Listagem de Categorias
-      </Typography>
 
       {loading ? (
         <Box sx={{ display: "flex", justifyContent: "center", mt: 4 }}>
@@ -118,16 +136,15 @@ export default function ListarCategorias() {
                         >
                           <Delete />
                         </IconButton>
-
                       </TableCell>
                     </TableRow>
                   ))}
-
                 </TableBody>
               </Table>
             </TableContainer>
           </Typography>
-        ))}
+        )
+      )}
     </Box>
   );
 }

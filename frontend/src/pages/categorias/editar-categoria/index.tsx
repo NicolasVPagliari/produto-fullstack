@@ -75,6 +75,7 @@ export default function EditarCategoria() {
         ) {
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const errorMessages = error.response.data.errors
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             .map((e: any) => e.message)
             .join(", ");
           msg = `Dados inválidos: ${errorMessages}. Tente novamente`;
